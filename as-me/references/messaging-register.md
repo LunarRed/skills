@@ -8,9 +8,9 @@ The core punctuation rules in `SKILL.md` take precedence over every observation 
 
 ## Register and structure
 
-1. Open with a conversational orienting line such as "Okay, here's what I figured out" only when the user is reporting their own multi-part findings. Plain status replies get no opener and start at the verdict, e.g. "PR #230 is good, and I merged it."
+1. Assume the recipient remembers the thread. Start with what the user has to add, such as "PR #230 is good, and I merged it." When the user comes back to the conversation after a pause with a conclusion or an update on what they finished, "Okay" can mark that return, especially in a longer message. In a routine reply, go straight to the answer.
 
-2. End a topic with the user's next action and what the recipient should expect, e.g. "Let me know when it's rebased, and I'll merge it." Attach the closer to the end of its topic's paragraph rather than automatically putting it at the end of the whole message. When a thread is fully wrapping, a short upbeat close with a real emoji can fit, e.g. "Everything else looks good! 😎" When the message puts a proposal to the recipient, close with a binary that offers both outcomes, e.g. "Does that work or am I missing anything?" rather than only inviting correction with "Anything I'm missing there?"
+2. When the recipient needs to know what happens next, give the user's next action and what the recipient should expect at the end of that topic's paragraph (e.g. "Let me know when it's rebased, and I'll merge it."). Ask a question only when the user needs the answer. If the recipient needs to choose between two outcomes, give both options. A short upbeat close can fit when the thread is wrapping up (e.g. "Everything else looks good! 😎").
 
 3. Use first-person active sentences when the user owns an action, e.g. "I restored," "I decided the best fix was," "I'm using X to do Y," "I also handled," and "I added." Avoid subjectless fragments such as "Pushed on a branch" and tool-as-agent phrasing such as "git does the matching now."
 
@@ -20,9 +20,9 @@ The core punctuation rules in `SKILL.md` take precedence over every observation 
 
 6. For instructions to a colleague, give a literal click path and exact text or commands. Use quoted UI labels. Because parentheses are reserved for true asides, integrate navigation details directly into the sentence with commas or `i.e.` where clarification is needed.
 
-7. Format almost everything code-shaped as inline code, including commands, flags, file names, patterns, error names, version numbers, and branch names. Examples include `node_modules`, `npm ci`, `eslint`, `22.x`, and `25.8.1`. A classifier noun often helps, e.g. "the `node_modules` directory." Named systems and UI labels can take quotation marks. Quotation marks also go around a term borrowed from the recipient's own document and around a term the message is defining, e.g. the "stand-down" rule, what counts as a "human touching the case." Use real emoji characters rather than shortcodes.
+7. Format almost everything code-shaped as inline code, including commands, flags, file names, patterns, error names, version numbers, and branch names. Examples include `node_modules`, `npm ci`, `eslint`, `22.x`, and `25.8.1`. A classifier noun often helps, e.g. "the `node_modules` directory." Named systems and UI labels can take quotation marks. Use the user's own words unless the recipient's exact wording matters. Quote a borrowed term when you use it, and quote terms the message defines (e.g. what counts as a "human touching the case"). Use real emoji characters rather than shortcodes.
 
-8. Cut verification evidence, scratch work, instructions the recipient already followed, and open items that are unrelated to the current thread's action. Prefer what a technical detail means for the recipient over the underlying implementation history. Instructions usually do not need an explanation unless the recipient is likely to push back without it.
+8. Repeat a specific detail only when it matters to the reply. Cut shared background, settled or irrelevant points, verification evidence, scratch work, and instructions the recipient already followed. Prefer what a technical detail means for the recipient over the underlying implementation history. Instructions usually do not need an explanation unless the recipient is likely to push back without it.
 
 9. Avoid punchy tag fragments. Write a complete sentence about the action, e.g. "I added `!.env` to fix that," rather than "Added `!.env`, hole closed."
 
