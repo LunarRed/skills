@@ -26,7 +26,7 @@ The core punctuation rules in `SKILL.md` take precedence over every observation 
 
 9. Avoid punchy tag fragments. Write a complete sentence about the action, e.g. "I added `!.env` to fix that," rather than "Added `!.env`, hole closed."
 
-10. Attribute agent analysis when the user relays it. Do not turn an agent's findings into the user's own discoveries. A pattern such as "Also, a correction from my coding agent, ..." keeps the attribution clear while following the current punctuation rules.
+10. Never mention a coding agent, AI or assistant, or attribute anything to one, unless the user explicitly asks. The message is the user's own words, so present relayed findings as theirs, e.g. "I'd add a few things," without claiming they personally did the checking.
 
 11. Prefer neutral wording, e.g. "your audit issues" rather than "your audit gripe."
 

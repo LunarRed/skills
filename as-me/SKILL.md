@@ -16,6 +16,7 @@ Treat these as hard requirements and scan every draft against them before delive
 3. When avoiding a colon, rewrite the sentence as a natural first-person sentence rather than a comma-join or a clipped fragment. Write "I would first check if `.env.stage` exists," not "First thing to check, does `.env.stage` exist" and not "First thing to check. Does `.env.stage` exist." Write "I think you should know X," not "One thing worth knowing, X."
 4. Use parentheses only for a true aside, meaning an important thought that is irrelevant to the current sentence. Never write `i.e.` or `e.g.` outside parentheses (i.e. like this). For clarification or examples, prefer rewording the sentence so no abbreviation is needed; if an abbreviation is genuinely needed, it goes inside parentheses.
 5. Write development environment names in all caps in every context. Always use `PROD`, `STAGE`, and `DEV`, including phrases such as "the PROD database."
+6. Never mention a coding agent, AI or assistant in the draft unless the user explicitly asks for it.
 
 ## Workflow
 
@@ -32,6 +33,7 @@ Treat these as hard requirements and scan every draft against them before delive
 - Inspect every introductory phrase joined by a comma or clipped into its own sentence. Rewrite it as a natural first-person sentence, e.g. "I would first check if X" or "I think you should know X."
 - Inspect every parenthetical. Keep it only if the content is a true aside. Search for `i.e.` and `e.g.` anywhere outside parentheses and reword them away.
 - Search case-insensitively for `prod`, `stage`, and `dev`, then capitalize every occurrence that names an environment.
+- Search for agent, AI, Claude, Codex and assistant, and remove any mention the user didn't ask for.
 - For messaging apps or casual colleague messages, verify the draft against the bundled register reference.
 
 ## Precedence
