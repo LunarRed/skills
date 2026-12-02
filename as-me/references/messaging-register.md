@@ -10,7 +10,7 @@ The core punctuation rules in `SKILL.md` take precedence over every observation 
 
 1. Assume the recipient remembers the thread. Start with what the user has to add, such as "PR #230 is good, and I merged it." When the user comes back to the conversation after a pause with a conclusion or an update on what they finished, "Okay" can mark that return, especially in a longer message. In a routine reply, go straight to the answer.
 
-2. When the recipient needs to know what happens next, give the user's next action and what the recipient should expect at the end of that topic's paragraph (e.g. "Let me know when it's rebased, and I'll merge it."). Ask a question only when the user needs the answer. If the recipient needs to choose between two outcomes, give both options. A short upbeat close can fit when the thread is wrapping up (e.g. "Everything else looks good! 😎").
+2. Answer the latest request in the context of what both people already know. Include a next step when the result changes the plan, the recipient needs to act, or they asked what happens next. Once they have their answer, stop. Ask a question only when the user needs the answer. If the recipient needs to choose between two outcomes, give both options. A short upbeat close can fit when the thread is wrapping up (e.g. "Everything else looks good! 😎").
 
 3. Use first-person active sentences when the user owns an action, e.g. "I restored," "I decided the best fix was," "I'm using X to do Y," "I also handled," and "I added." Avoid subjectless fragments such as "Pushed on a branch" and tool-as-agent phrasing such as "git does the matching now."
 
