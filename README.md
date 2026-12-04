@@ -16,6 +16,15 @@ Drafts and revises anything I will send as myself, including messages in any app
 
 The skill includes a platform-neutral messaging register built from my edits of earlier drafts. It loads that reference only for messaging apps and other casual colleague messages. The wording is anonymous and portable, but the configured voice and outcomes remain mine.
 
+### [`code-review`](./code-review)
+
+A copy of Claude Code's built-in `/code-review` (version 2.1.336) for Codex, Antigravity, and other agents that lack it. It reviews the current branch, or a pull request, branch, or path, for correctness bugs and broken `AGENTS.md` or `CLAUDE.md` rules, at the same five levels, with the same angles, severities, and finding caps. Low is one quick pass, medium and high run four checks, xhigh adds two more and a sweep for missed bugs, and max runs the checks in subagents and confirms each finding. It only reports: it has no `--fix` or `--comment`, and it never edits, posts, or commits.
+
+- Codex invocation, `$code-review [low|medium|high|xhigh|max] [<pr#>|<branch>|<path>] [--max-findings <n>|all]`
+- Automatic invocation, ask the agent to review your changes or a pull request
+
+It is linked only into `~/.agents/skills`, never `~/.claude/skills`, so Claude sessions keep the real built-in.
+
 ### [`have-opus-do-it`](./have-opus-do-it)
 
 Does an agreed task, whether a code change, research, drafting, file wrangling, or analysis, through subagents running the newest Opus model, directed, reviewed, and supervised by whichever model is running my session, so that model's token allowance goes to judgment instead of keystrokes. I do the analysis and planning in normal conversation, then invoke this at the doing moment. Subagents produce the deliverable, the session model reviews it, and irreversible actions such as committing, sending, or publishing stay with me.
