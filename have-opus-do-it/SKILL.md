@@ -1,6 +1,7 @@
 ---
 name: have-opus-do-it
-description: Hand an agreed task to subagents running the newest Opus model while you direct, review, and verify. Use when the user asks to "have Opus do it", "have Opus build it", or to use Opus subagents, for any kind of task: code, research, drafting, analysis. Use only when the user names Opus. Never infer it from the size or type of the task.
+description: >-
+  Hand an agreed task to subagents running the newest Opus model while you direct, review, and verify. Use when the user asks to "have Opus do it", "have Opus build it", or to use Opus subagents, for any kind of task: code, research, drafting, analysis. Use only when the user names Opus. Never infer it from the size or type of the task.
 disable-model-invocation: false
 ---
 
