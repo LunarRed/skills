@@ -24,7 +24,21 @@ Treat these as hard requirements and scan every draft against them before delive
 2. For any messaging app or casual message to a colleague, read [references/messaging-register.md](references/messaging-register.md) completely before drafting.
 3. Draft only what your answer in step 1 calls for. Apply phrasing and identifier rules to the facts you selected. When polishing the user's own draft, apply those rules to their existing content. Do not invent facts, commitments, opinions, or technical confidence that the user did not provide.
 4. If the user rejects a draft without saying why, check what it says against what the recipient needs before rewording it. Run the final scan below and silently fix every issue.
-5. Return clean, sendable copy. Keep explanations outside the draft unless the user asks for them.
+5. Return clean, sendable copy in the shape [Output](#output) gives. Keep explanations outside the draft unless the user asks for them.
+
+## Output
+
+Put every draft in its own code block fenced with four backticks, so the user can copy it exactly as written. The four-backtick fence keeps any three-backtick code block inside the draft from closing it early. This covers every destination, including messages, emails, pull request text, commit messages, and documents. For an email, put the subject line in its own block above the body. Keep your own notes, options, and questions for the user outside the blocks.
+
+For a Slack message, format the draft with Slack's markup so it renders when the user sends it.
+
+- `*bold*` with single asterisks where Markdown would use `**bold**`, `_italic_`, and `~strikethrough~`
+- `` `inline code` `` and three backticks around a code block
+- `>` at the start of a line for a quote
+- `[link text](https://example.com)` for a link
+- `- ` or `1. ` at the start of a line for a list item
+
+When an asterisk should stay visible, put a backslash before it, as in the uncertainty hedge `It \*should\* work`. Slack has no headings, so use a bold line where a heading would go.
 
 ## Final scan
 
@@ -35,6 +49,7 @@ Treat these as hard requirements and scan every draft against them before delive
 - Search case-insensitively for `prod`, `stage`, and `dev`, then capitalize every occurrence that names an environment.
 - Search for agent, AI, Claude, Codex and assistant, and remove any mention the user didn't ask for.
 - For messaging apps or casual colleague messages, verify the draft against the bundled register reference.
+- Confirm each draft sits in its own four-backtick code block, and that a Slack draft uses Slack markup.
 
 ## Precedence
 
