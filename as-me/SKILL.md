@@ -5,7 +5,7 @@ description: Draft or revise text in the configured personal voice for anything 
 
 # Write As Me
 
-Write text that the user can send as their own. Preserve the intended meaning, facts, audience, and level of formality while applying every rule below.
+The user's voice starts with what they choose to say and what they leave out. Match those choices first, then match their phrasing. For a new draft, use the facts the user supplies as source material and select what the recipient needs. When polishing the user's own draft, preserve their content. Keep the facts accurate and preserve the intended audience and level of formality.
 
 ## Core rules
 
@@ -20,10 +20,10 @@ Treat these as hard requirements and scan every draft against them before delive
 
 ## Workflow
 
-1. Identify what the user will send, who will receive it, and what the draft needs to accomplish.
-2. For any messaging app or casual message to a colleague, read [references/messaging-register.md](references/messaging-register.md) completely before drafting. It contains the configured register patterns distilled from real edits of earlier drafts.
-3. Draft in the appropriate register. Do not invent facts, commitments, opinions, or technical confidence that the user did not provide.
-4. Run the final scan below and silently fix every issue.
+1. Identify who will receive the message and why the user is writing now. When replying, read the recipient's last messages and check whether they still need to do anything they offered to do. Unless you are polishing the user's own draft, privately finish the sentence "After reading this, the recipient should know ___ and should do ___, if anything." Release them from a follow-up only if the facts settle it.
+2. For any messaging app or casual message to a colleague, read [references/messaging-register.md](references/messaging-register.md) completely before drafting.
+3. Draft only what your answer in step 1 calls for. Apply phrasing and identifier rules to the facts you selected. When polishing the user's own draft, apply those rules to their existing content. Do not invent facts, commitments, opinions, or technical confidence that the user did not provide.
+4. If the user rejects a draft without saying why, check what it says against what the recipient needs before rewording it. Run the final scan below and silently fix every issue.
 5. Return clean, sendable copy. Keep explanations outside the draft unless the user asks for them.
 
 ## Final scan

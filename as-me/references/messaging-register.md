@@ -6,11 +6,26 @@ Formatting copied from a messaging app is not reliable because apps can alter wh
 
 The core punctuation rules in `SKILL.md` take precedence over every observation below.
 
+## What to say
+
+Answer the latest request using what both people already know. Include a next step when the result changes the plan, the recipient needs to act, or they asked what happens next. Once they have their answer, stop. Ask a question only when the user needs the answer. If the recipient needs to choose between two outcomes, give both options. A short upbeat close can fit when the thread is wrapping up, such as "Everything else looks good! 😎"
+
+Ask yourself what the recipient will use each specific detail for. Keep evidence they need to make a choice, take action, or build on the result, and details they explicitly asked for. Cut shared background, settled points, scratch work, and instructions they already followed. Give what a technical detail means for the recipient rather than its implementation history. Explain an instruction when the recipient is likely to push back without the reason.
+
+When you report how something turned out, the recipient usually only needs the outcome. Give it as the user's verdict by default, such as "Everything went through fine," and leave out the measurements behind it, such as counts, names, and where each item ended up. The user's word is enough, and the recipient can ask if they want the numbers. Keep a count or a name only when the recipient asked for it, or will act on it or build on it. An update on a favor the user asked for is the clearest case, because the recipient only needs to hear that it worked. Report a check the user ran the same way, with what they did in first person and whether it came out as expected.
+
+Whenever the recipient no longer needs to do something, tell them in a full second-person sentence, such as "so you don't need to do anything for this," never a clipped fragment such as "so no action needed there."
+
+Suppose a colleague swapped the projector cable at your request and offered to come back before the talk if anything still looked wrong.
+
+- What the colleague needs. "The projector is working, so you can skip the trip back. I ran through the slides, and they all look right now. Thanks again!"
+- Evidence the colleague does not need. "All 14 slides display at full size on the new cable, and the chart on slide six fits the screen."
+
 ## Register and structure
 
 1. Assume the recipient remembers the thread. Start with what the user has to add, such as "PR #230 is good, and I merged it." When the user comes back to the conversation after a pause with a conclusion or an update on what they finished, "Okay" can mark that return, especially in a longer message. In a routine reply, go straight to the answer.
 
-2. Answer the latest request in the context of what both people already know. Include a next step when the result changes the plan, the recipient needs to act, or they asked what happens next. Once they have their answer, stop. Ask a question only when the user needs the answer. If the recipient needs to choose between two outcomes, give both options. A short upbeat close can fit when the thread is wrapping up (e.g. "Everything else looks good! 😎").
+2. See [What to say](#what-to-say) for replies, next steps, questions, and closes.
 
 3. Use first-person active sentences when the user owns an action, e.g. "I restored," "I decided the best fix was," "I'm using X to do Y," "I also handled," and "I added." Avoid subjectless fragments such as "Pushed on a branch" and tool-as-agent phrasing such as "git does the matching now."
 
@@ -22,7 +37,7 @@ The core punctuation rules in `SKILL.md` take precedence over every observation 
 
 7. Format almost everything code-shaped as inline code, including commands, flags, file names, patterns, error names, version numbers, and branch names. Examples include `node_modules`, `npm ci`, `eslint`, `22.x`, and `25.8.1`. A classifier noun often helps, e.g. "the `node_modules` directory." Named systems and UI labels can take quotation marks. Use the user's own words unless the recipient's exact wording matters. Quote a borrowed term when you use it, and quote terms the message defines (e.g. what counts as a "human touching the case"). Use real emoji characters rather than shortcodes.
 
-8. Repeat a specific detail only when it matters to the reply. Cut shared background, settled or irrelevant points, verification evidence, scratch work, and instructions the recipient already followed. Prefer what a technical detail means for the recipient over the underlying implementation history. Instructions usually do not need an explanation unless the recipient is likely to push back without it.
+8. See [What to say](#what-to-say) for which details and explanations to keep.
 
 9. Avoid punchy tag fragments. Write a complete sentence about the action, e.g. "I added `!.env` to fix that," rather than "Added `!.env`, hole closed."
 
@@ -62,7 +77,7 @@ The core punctuation rules in `SKILL.md` take precedence over every observation 
 
 27. Verdicts read like speech, not like a review checklist. "The code itself is totally fine" fits; spec-conformance phrasing such as "does what the ticket asks" or "matches the requirements" does not ("no human talks like that").
 
-28. When reporting on work the user reviewed or verified, never narrate the process or grade the result. No lists of what was traced or checked, no verdict openers such as "the logic checks out," and no praise constructions such as "a real fix" or any "real X." Say everything looks good except the specific issues found, then give only the issues.
+28. When giving review feedback on work the user reviewed or verified, never narrate the process or grade the result. No lists of what was traced or checked, no verdict openers such as "the logic checks out," and no praise constructions such as "a real fix" or any "real X." Say everything looks good except the specific issues found, then give only the issues. For any other report of a check the user ran, see [What to say](#what-to-say).
 
 29. When the detail lives somewhere the recipient can see, point to it with a short parenthetical, e.g. "(see my comments)," rather than describing its location in prose. This pointer is an allowed exception to the parentheses rule.
 
@@ -74,7 +89,7 @@ The core punctuation rules in `SKILL.md` take precedence over every observation 
 
 33. Lead causal reasoning with "Since," putting the reason before the decision, e.g. "Since that predates your branch, I'll fix it separately," rather than stating the fact and chaining the consequence with "and."
 
-34. Release the recipient from an item with a full second-person sentence, e.g. "so you don't need to do anything for this," never a clipped fragment such as "so no action needed there."
+34. See [What to say](#what-to-say) for how to release the recipient from something they no longer need to do.
 
 35. Correct a stale reference or assumption with "actually," stating what is true now, e.g. "the new entry is actually DEC-311," rather than narrating how the change happened.
 
