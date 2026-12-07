@@ -16,6 +16,14 @@ Drafts and revises anything I will send as myself, including messages in any app
 
 The skill includes a platform-neutral messaging register built from my edits of earlier drafts. It loads that reference only for messaging apps and other casual colleague messages. The wording is anonymous and portable, but the configured voice and outcomes remain mine.
 
+### [`bottom-line`](./bottom-line)
+
+Turns a work update or the previous reply into a briefing I can act on. It gives me the verdict, the evidence behind it, and what I should do next. It explains each decision so I can make it without reading the earlier messages.
+
+- Codex invocation, `$bottom-line`
+- Claude Code invocation, `/bottom-line`
+- Automatic invocation, ask for the bottom line on a work update or report
+
 ### [`code-review`](./code-review)
 
 A copy of Claude Code's built-in `/code-review` (version 2.1.336) for Codex, Antigravity, and other agents that lack it. It reviews the current branch, or a pull request, branch, or path, for correctness bugs and broken `AGENTS.md` or `CLAUDE.md` rules, at the same five levels, with the same angles, severities, and finding caps. Low is one quick pass, medium and high run four checks, xhigh adds two more and a sweep for missed bugs, and max runs the checks in subagents and confirms each finding. It only reports: it has no `--fix` or `--comment`, and it never edits, posts, or commits.
@@ -122,6 +130,8 @@ skills/
 │   │   └── openai.yaml
 │   └── references/
 │       └── messaging-register.md
+├── bottom-line/
+│   └── SKILL.md
 ├── have-opus-do-it/
 │   └── SKILL.md
 ├── have-sol-do-it/
