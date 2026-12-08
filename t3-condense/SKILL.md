@@ -15,10 +15,10 @@ Text after `$t3-condense` names extra things the user wants kept in view.
 
    ```bash
    echo "thread=$T3CODE_THREAD_ID"
-   pwd; git rev-parse --show-toplevel && git branch --show-current && git rev-parse --short HEAD
+   pwd; git rev-parse --show-toplevel && git rev-parse --short HEAD && git status --short --branch
    ```
 
-   An empty branch line means a detached HEAD: use the commit in the branch's place from here on. A failed `git` command means there is no repository: use the working directory as the worktree and leave git out of the checkpoint and the message.
+   The status's first line names the branch and how far it is ahead of or behind its upstream. `HEAD (no branch)` means a detached HEAD: use the commit in the branch's place from here on. A failed `git` command means there is no repository: use the working directory as the worktree and leave git out of the checkpoint and the message.
 
    An empty `thread` means the shell was not given the ID: take `parentThreadId` from `orchestrator_capabilities`. Then `t3_thread_read` the thread ID with `limit: 1`. The thread is verified when the read succeeds, shows an `activeRunId`, and its `worktreePath`, when it has one, contains the working directory. If it is not verified, say what failed and stop. Send nothing.
 
@@ -35,8 +35,8 @@ Text after `$t3-condense` names extra things the user wants kept in view.
    - **Keep in view**: the text after `$t3-condense`, verbatim. Omit when there is none.
    - **Decisions**: each one with its reason.
    - **Rejected approaches**: each one with why it was rejected.
-   - **State**: the worktree path, the branch, each commit this session made, and every uncommitted file from `git status --short`.
-   - **Verification run**: each command or check and its result.
+   - **State**: the worktree path, the branch, each commit this session made, and every uncommitted file, all from step 1's output. For any other fact about a branch, a checkout or a machine, run the command that shows it now, or say when it was last checked.
+   - **Verification run**: each command or check and its result, then every gap or caveat already reported as untested.
    - **Done**: finished work.
    - **Pending**: work started or agreed and not finished.
    - **Open questions**: what waits on the user, including every approval not yet given.
@@ -44,7 +44,7 @@ Text after `$t3-condense` names extra things the user wants kept in view.
 
    When an earlier checkpoint in this thread's directory started this session, carry forward everything in it that still holds.
 
-4. **Read the checkpoint back** with a fresh read of the file. It passes when the branch matches step 1, every piece of work sits under exactly one of Done or Pending, and Next action is a single action. Fix and re-read until it passes.
+4. **Read the whole checkpoint back** from disk, first line to last, with no offset or limit. It passes when the branch matches step 1, every piece of work sits under exactly one of Done or Pending, and Next action is a single action. Fix and re-read until it passes.
 
 5. **Send once.** Call `t3_thread_send` with this thread's ID, `mode: "queue"`, `freshContext: true`, and this message with the paths filled in as absolute paths:
 
@@ -56,9 +56,10 @@ Text after `$t3-condense` names extra things the user wants kept in view.
 
    1. Read the checkpoint in full.
    2. Inspect the current state with `git status` and `git diff HEAD` in <worktree path>. The branch should be <branch>.
-   3. Before you act on any earlier work, search the record: `rg -n '<term>' <record path>`, then read around the hit. The record holds the whole thread, earlier sessions included.
-   4. Continue from the checkpoint's Next action. Everything under Open questions still waits on the user.
-   5. Invoke t3-condense again only when the user asks.
+   3. Before your first reply, list the record's last messages with `rg -n '^=====\[ \d+ \| (user|assistant)' <record path> | tail -8`, and read the last assistant reply that comes before the condense request. Where it and the checkpoint differ, the record is right.
+   4. Before you rely on any other earlier work, search the record: `rg -n '<term>' <record path>`, then read around the hit. The record holds the whole thread, earlier sessions included.
+   5. Continue from the checkpoint's Next action. Everything under Open questions still waits on the user.
+   6. Invoke t3-condense again only when the user asks.
    ```
 
 6. **Check the queue again.** `t3_queue` `list` this thread. If any message sits ahead of the run the send returned, it arrived during the condense and would run in this session after the checkpoint: `cancel` the send's run, tell the user what arrived, and stop.
