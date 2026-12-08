@@ -98,6 +98,24 @@ Replaces the provider's `/compact` in a T3 Code thread, which loses detail every
 
 It runs in a T3 Code thread on any agent, because the history comes from T3 Code's own store and not from the agent's files.
 
+### [`t3-list-side-chats`](./t3-list-side-chats)
+
+Lists the side chats of one T3 Code thread, and settles them when I ask. A side chat is a thread forked from a main thread and shown in that thread's side panel, while an ordinary fork shows as its own thread. T3 Code's thread listing tools never return side chats, so an agent cannot otherwise find them. It works from the main thread, from one of its side chats, or for another thread I name.
+
+- T3 Code invocation, `$t3-list-side-chats`
+- Automatic invocation, ask the agent to list or settle a thread's side chats. Listing can also run unasked, because it only reads. Settling runs only when I ask.
+
+Its limits:
+
+- It is a stopgap until T3 Code's tools can list side chats, as three open feature requests ask: [Settle side chats](https://github.com/pingdotgg/t3code/discussions/42780), [Manage native side chats through MCP](https://github.com/pingdotgg/t3code/discussions/32843), and [Let MCP clients access T3 side chats](https://github.com/pingdotgg/t3code/discussions/45778).
+- Its script reads the side chat marker from T3 Code's database, whose layout T3 Code does not document, so an update can break it.
+- The script checks the layout it relies on and fails when it changes, and the skill then falls back to T3 Code's tools alone.
+- The script cannot notice if T3 Code renames or drops the marker itself, and would then count side chats as ordinary forks.
+- The fallback also covers a thread on another linked machine, a machine without Python 3, and a sandbox that blocks reads outside the worktree.
+- The fallback cannot tell an archived ordinary fork from an archived side chat.
+- In the fallback, a busy thread's transfer list can be too large to read, and the skill then stops and says so.
+- The script is written for macOS, Linux, and Windows, but I have not tested it on Windows.
+
 ### [`wait-what`](./wait-what)
 
 Stops an agent that has lost me and makes it re-pitch, with a little context, in ASD-STE100 Simplified Technical English, using the project's own vocabulary.
@@ -161,6 +179,10 @@ skills/
 │   ├── SKILL.md
 │   └── scripts/
 │       └── export_record.py
+├── t3-list-side-chats/
+│   ├── SKILL.md
+│   └── scripts/
+│       └── list_side_chats.py
 ├── wait-what/
 │   ├── SKILL.md
 │   └── agents/
