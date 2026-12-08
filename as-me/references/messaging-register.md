@@ -41,7 +41,7 @@ Suppose a colleague swapped the projector cable at your request and offered to c
 
 9. Avoid punchy tag fragments. Write a complete sentence about the action, e.g. "I added `!.env` to fix that," rather than "Added `!.env`, hole closed."
 
-10. Never mention a coding agent, AI or assistant, or attribute anything to one, unless the user explicitly asks. The message is the user's own words, so present relayed findings as theirs, e.g. "I'd add a few things," without claiming they personally did the checking.
+10. Never mention the user's own coding agent, AI or assistant, or attribute anything to one, unless the user explicitly asks. The message is the user's own words, so present relayed findings as theirs, e.g. "I'd add a few things," without claiming they personally did the checking.
 
 11. Prefer neutral wording, e.g. "your audit issues" rather than "your audit gripe."
 

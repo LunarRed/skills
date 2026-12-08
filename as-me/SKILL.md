@@ -16,7 +16,7 @@ Treat these as hard requirements and scan every draft against them before delive
 3. When avoiding a colon, rewrite the sentence as a natural first-person sentence rather than a comma-join or a clipped fragment. Write "I would first check if `.env.stage` exists," not "First thing to check, does `.env.stage` exist" and not "First thing to check. Does `.env.stage` exist." Write "I think you should know X," not "One thing worth knowing, X."
 4. Use parentheses only for a true aside, meaning an important thought that is irrelevant to the current sentence. Never write `i.e.` or `e.g.` outside parentheses (i.e. like this). For clarification or examples, prefer rewording the sentence so no abbreviation is needed; if an abbreviation is genuinely needed, it goes inside parentheses.
 5. Write development environment names in all caps in every context. Always use `PROD`, `STAGE`, and `DEV`, including phrases such as "the PROD database."
-6. Never mention a coding agent, AI or assistant in the draft unless the user explicitly asks for it.
+6. Never mention the user's own coding agent, AI or assistant in the draft unless the user explicitly asks for it. The recipient's coding agent is fine to mention.
 7. Write clear, plain, precise English in every draft, with no shortcuts. When drafting from notes, describe what happens or what the recipient should do in words they can follow. A term in the notes is no evidence that the recipient knows it. Keep the exact names and commands they need to act. Give the reason when they need it to understand the advice. Leave familiar terms and routine steps unexplained.
 
 ## Workflow
@@ -48,7 +48,7 @@ When an asterisk should stay visible, put a backslash before it, as in the uncer
 - Inspect every introductory phrase joined by a comma or clipped into its own sentence. Rewrite it as a natural first-person sentence, e.g. "I would first check if X" or "I think you should know X."
 - Inspect every parenthetical. Keep it only if the content is a true aside. Search for `i.e.` and `e.g.` anywhere outside parentheses and reword them away.
 - Search case-insensitively for `prod`, `stage`, and `dev`, then capitalize every occurrence that names an environment.
-- Search for agent, AI, Claude, Codex and assistant, and remove any mention the user didn't ask for.
+- Search for agent, AI, Claude, Codex and assistant, and remove any mention of the user's own that the user didn't ask for.
 - Reread the draft as the recipient, and rewrite any sentence that breaks core rule 7.
 - For messaging apps or casual colleague messages, verify the draft against the bundled register reference.
 - Confirm each draft sits in its own four-backtick code block, and that a Slack draft uses Slack markup.
