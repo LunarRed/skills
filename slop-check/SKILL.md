@@ -19,6 +19,8 @@ Find what the change implements: a plan or ticket named in the conversation, or 
 
 The checker runs on the other model family from whoever wrote the code: the newest Sol checks Opus's work, and the newest Opus checks Sol's. When the session wrote the code itself, the session's family is the author. A model the user names overrides this. Take the highest version the harness lists and never pin a version number. Reasoning effort is `high` unless the user asks otherwise.
 
+A rerun on the same change, with Sol as the checker, runs on `gpt-6.1-sol`. Name that id explicitly, because the capabilities listing omits it. gpt-6.2-sol raises new minor findings on every rerun, and gpt-6.1-sol reruns converge. This pin holds while gpt-6.2-sol is the newest Sol.
+
 - In T3 Code, dispatch through `delegate_task` to the other provider, reading the exact model id and effort option from its capabilities listing.
 - In Claude Code, the Agent tool's `model: "opus"` reaches Opus. Plain Claude Code has no route to Sol.
 - In Codex, the native subagent tool reaches Sol with its model id named explicitly. Codex has no route to Opus.
