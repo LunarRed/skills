@@ -17,6 +17,7 @@ Treat these as hard requirements and scan every draft against them before delive
 4. Use parentheses only for a true aside, meaning an important thought that is irrelevant to the current sentence. Never write `i.e.` or `e.g.` outside parentheses (i.e. like this). For clarification or examples, prefer rewording the sentence so no abbreviation is needed; if an abbreviation is genuinely needed, it goes inside parentheses.
 5. Write development environment names in all caps in every context. Always use `PROD`, `STAGE`, and `DEV`, including phrases such as "the PROD database."
 6. Never mention a coding agent, AI or assistant in the draft unless the user explicitly asks for it.
+7. Write clear, plain, precise English in every draft, with no shortcuts. When drafting from notes, describe what happens or what the recipient should do in words they can follow. A term in the notes is no evidence that the recipient knows it. Keep the exact names and commands they need to act. Give the reason when they need it to understand the advice. Leave familiar terms and routine steps unexplained.
 
 ## Workflow
 
@@ -38,7 +39,7 @@ For a Slack message, format the draft with Slack's markup so it renders when the
 - `[link text](https://example.com)` for a link
 - `- ` or `1. ` at the start of a line for a list item
 
-When an asterisk should stay visible, put a backslash before it, as in the uncertainty hedge `It \*should\* work`. Slack has no headings, so use a bold line where a heading would go.
+When an asterisk should stay visible, put a backslash before it, as in the uncertainty hedge `It \*should\* work`.
 
 ## Final scan
 
@@ -48,6 +49,7 @@ When an asterisk should stay visible, put a backslash before it, as in the uncer
 - Inspect every parenthetical. Keep it only if the content is a true aside. Search for `i.e.` and `e.g.` anywhere outside parentheses and reword them away.
 - Search case-insensitively for `prod`, `stage`, and `dev`, then capitalize every occurrence that names an environment.
 - Search for agent, AI, Claude, Codex and assistant, and remove any mention the user didn't ask for.
+- Reread the draft as the recipient, and rewrite any sentence that breaks core rule 7.
 - For messaging apps or casual colleague messages, verify the draft against the bundled register reference.
 - Confirm each draft sits in its own four-backtick code block, and that a Slack draft uses Slack markup.
 
