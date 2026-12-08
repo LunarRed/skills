@@ -89,6 +89,15 @@ Runs my four-question check on a finished change before its commit message is pr
 
 The checker is Sol when Opus wrote the code and Opus when Sol did. When the other family is out of reach, as Sol is from plain Claude Code, the skill skips the check and says so, and a calling skill still hands back its work.
 
+### [`t3-condense`](./t3-condense)
+
+Replaces the provider's `/compact` in a T3 Code thread, which loses detail every time it runs. A condense exports the thread's whole history to a plain-text record that `rg` can search, writes a checkpoint of what the next session needs, and starts a fresh provider session in the same thread that reads the checkpoint and carries on. The thread, its history, and its worktree stay where they are, under a **New session** divider.
+
+- T3 Code invocation, `$t3-condense`, optionally followed by things to keep in view, such as `$t3-condense keep the migration order in view`
+- Automatic invocation, ask the agent to condense, compact, or reset this thread. It never runs unasked.
+
+It runs in a T3 Code thread on any agent, because the history comes from T3 Code's own store and not from the agent's files.
+
 ### [`wait-what`](./wait-what)
 
 Stops an agent that has lost me and makes it re-pitch, with a little context, in ASD-STE100 Simplified Technical English, using the project's own vocabulary.
@@ -148,6 +157,10 @@ skills/
 │       └── openai.yaml
 ├── slop-check/
 │   └── SKILL.md
+├── t3-condense/
+│   ├── SKILL.md
+│   └── scripts/
+│       └── export_record.py
 ├── wait-what/
 │   ├── SKILL.md
 │   └── agents/
@@ -180,6 +193,47 @@ Edit [`keep-warm/SKILL.md`](./keep-warm/SKILL.md) to change the default interval
 The Codex interval follows OpenAI's documented 30-minute minimum cache lifetime. OpenAI's Codex lead said in October 2026 that signed-in Codex keeps its cache indefinitely, but local logs still showed gpt-6.1-sol losing it after 41 to 52 idle minutes, so the interval stays until that changes.
 
 Pings that come due during a long turn queue behind it and run back to back afterward. Changing the model, tools, or system prompt, or compacting the thread, invalidates the cache whatever keep-warm does.
+
+## Customize `t3-condense`
+
+Edit [`t3-condense/SKILL.md`](./t3-condense/SKILL.md) to change the checkpoint's headings or the message that starts the fresh session. Edit [`t3-condense/scripts/export_record.py`](./t3-condense/scripts/export_record.py) to change the record format. The script uses only the Python 3 standard library.
+
+Each condense writes two files to `~/.t3-condense/<thread-id>/`, numbered together: `record-001.txt` and `checkpoint-001.md`, then `002`, and so on. They live outside the worktree for three reasons. A thread's history can hold secrets, and a file outside every repository can never be committed. The path is the same in every project, with no ignore rule to set up. And the files survive the removal of a worktree, which a thread can outlive. Nothing cleans this folder up, so delete a thread's folder by hand once the thread is finished.
+
+Each record holds the whole thread up to that point, including what a forked thread inherited from its source thread, so the newest one is the only one a session needs. The script reads T3 Code's database at `~/.t3/userdata/statev2.sqlite`, or under `$T3CODE_HOME` when that is set, and opens it read-only. The record truncates a tool result larger than 20,000 bytes around a marker that states how many bytes were cut.
+
+Known limits:
+
+- The script reads a database layout that T3 Code does not document, so a T3 Code update can break the export. It then fails with an error, and the skill stops without starting a fresh session.
+- The record covers this thread. A subagent's own steps live in its own thread, and the record holds only its prompt and the report it returned.
+- A fresh session cannot reach the old session's background commands or subagents, so the skill stops when one is still running.
+- The skill stops when another message is already queued in the thread, because that message would run in the old session after the checkpoint was written. A queued keep-warm ping stops it too.
+- The fresh session's first message shows in the thread as sent by the agent, because the skill sends it.
+- An agent whose sandbox blocks reads or writes outside the worktree will fail the export.
+
+### Optional: record before native compaction
+
+The **Compact** chip, idle compaction, auto-compaction, and a typed `/compact` all still use the provider's own compaction. A Claude Code `PreCompact` hook can run the same export first, so those paths leave a record too. It is not installed by default. To opt in, add this to `~/.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/skills/t3-condense/scripts/export_record.py\" --hook || exit 1",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+In hook mode the script writes the record only, with no checkpoint, and asks the compaction summary to end with the record's path. In a Claude Code session outside T3 Code it does nothing. The command ends in `|| exit 1` because Claude Code blocks compaction on exit status 2, which `python3` returns when it cannot find the script. With it, a failed export never blocks compaction.
 
 ## Customize `wait-what`
 
