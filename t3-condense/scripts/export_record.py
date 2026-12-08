@@ -104,6 +104,12 @@ def entries(item):
         # An MCP tool repeats its text content as structured data. Keep the text.
         if isinstance(result, dict) and isinstance(result.get("content"), str):
             result = result["content"]
+            # T3 Code's own tools answer with JSON on one unbroken line. Lay it out.
+            if result.startswith(("{", "[")):
+                try:
+                    result = json.loads(result)
+                except ValueError:
+                    pass
         yield f"{label} result", item.get("completedAt") or started, render(result), True
 
 
