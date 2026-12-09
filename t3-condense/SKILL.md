@@ -39,7 +39,7 @@ Text after `$t3-condense` names extra things the user wants kept in view.
    - **Verification run**: each command or check and its result, then every gap or caveat already reported as untested.
    - **Done**: finished work.
    - **Pending**: work started or agreed and not finished.
-   - **Open questions**: what waits on the user, including every approval not yet given.
+   - **Open questions**: what waits on the user, including every approval not yet given. Write each one as the complete text the user should see, and for a decision or approval put what makes it necessary, what each answer would do, and your recommendation inside that text.
    - **Next action**: the one concrete action the next session takes first. When everything left waits on the user, that action is to ask the first open question again.
 
    When an earlier checkpoint in this thread's directory started this session, carry forward everything in it that still holds.
@@ -58,7 +58,7 @@ Text after `$t3-condense` names extra things the user wants kept in view.
    2. Inspect the current state with `git status` and `git diff HEAD` in <worktree path>. The branch should be <branch>.
    3. Before your first reply, list the record's last messages with `rg -n '^=====\[ \d+ \| (user|assistant)' <record path> | tail -8`, and read the last assistant reply that comes before the condense request. Where it and the checkpoint differ, the record is right.
    4. Before you rely on any other earlier work, search the record: `rg -n '<term>' <record path>`, then read around the hit. The record holds the whole thread, earlier sessions included.
-   5. Continue from the checkpoint's Next action. Everything under Open questions still waits on the user.
+   5. Continue from the checkpoint's Next action. Everything under Open questions still waits on the user. When you ask an open question, use the checkpoint's wording, and say separately what has changed since it was written.
    6. Invoke t3-condense again only when the user asks.
    ```
 
