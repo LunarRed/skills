@@ -40,7 +40,7 @@ Text after `$t3-condense` names extra things the user wants kept in view.
    - **Done**: finished work.
    - **Pending**: work started or agreed and not finished.
    - **Open questions**: what waits on the user, including every approval not yet given. Write each one as the complete text the user should see, and for a decision or approval put what makes it necessary, what each answer would do, and your recommendation inside that text.
-   - **Next action**: the one concrete action the next session takes first. When everything left waits on the user, that action is to ask the first open question again.
+   - **Next action**: the one concrete action the next session takes first. When everything left waits on the user, that action is to ask the first open question again. If the next action depends on a skill or attachment, name it and give its exact path or link so the fresh session can reopen it.
 
    When an earlier checkpoint in this thread's directory started this session, carry forward everything in it that still holds.
 
